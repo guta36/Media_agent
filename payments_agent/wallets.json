@@ -1,0 +1,20 @@
+{
+  "content-agent-001": {
+    "address": "mock_wallet_content-agent-001_2aab9e4e",
+    "type": "mock",
+    "user_id": "content-agent-001",
+    "created_at": "2025-09-20T18:04:27.446780"
+  },
+  "fact-checker-001": {
+    "address": "mock_wallet_fact-checker-001_229cfca4",
+    "type": "mock",
+    "user_id": "fact-checker-001",
+    "created_at": "2025-09-20T18:04:28.870622"
+  },
+  "social-manager-001": {
+    "address": "mock_wallet_social-manager-001_04c8cad5",
+    "type": "mock",
+    "user_id": "social-manager-001",
+    "created_at": "2025-09-20T18:04:30.304097"
+  }
+}

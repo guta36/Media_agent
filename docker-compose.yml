@@ -1,0 +1,63 @@
+version: '3.8'
+# (full content already provided earlier)
+services:
+  server:
+    build: ./server
+    ports:
+      - '8000:8000'
+    environment:
+      - SERVER_HOST=0.0.0.0
+      - SERVER_PORT=8000
+    networks:
+      - coral-net
+  content_agent:
+    build: ./content_agent
+    environment:
+      - OPENAI_API_KEY
+      - SERVER_URL=http://server:8000
+    depends_on:
+      - server
+    networks:
+      - coral-net
+  fact_checker_agent:
+    build: ./fact_checker_agent
+    environment:
+      - SERVER_URL=http://server:8000
+    depends_on:
+      - server
+    networks:
+      - coral-net
+  social_manager_agent:
+    build: ./social_manager_agent
+    environment:
+      - SERVER_URL=http://server:8000
+      - TWITTER_API_KEY
+      - TWITTER_API_SECRET
+      - TWITTER_ACCESS_TOKEN
+      - TWITTER_ACCESS_TOKEN_SECRET
+    depends_on:
+      - server
+      - content_agent
+      - fact_checker_agent
+    networks:
+      - coral-net
+  payments_agent:
+    build: ./payments_agent
+    environment:
+      - SERVER_URL=http://server:8000
+    depends_on:
+      - server
+    networks:
+      - coral-net
+  client:
+    build: ./client
+    environment:
+      - SERVER_URL=http://server:8000
+      - OPENAI_API_KEY
+    depends_on:
+      - server
+    networks:
+      - coral-net
+networks:
+  coral-net:
+    driver: bridge
